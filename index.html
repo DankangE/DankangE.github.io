@@ -197,7 +197,7 @@ position:relative;aspect-ratio:2/1;container:reel/inline-size;background:var(--k
 .win>header{display:flex;align-items:center;gap:calc(var(--u)*.6);height:calc(var(--u)*2.8);padding:0 calc(var(--u)*1.1);font:500 max(9px,calc(var(--u)*1)) var(--mono);color:var(--km);border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .win>header i{flex:none;width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:rgba(255,255,255,.25)}.win>header i:first-child{background:var(--ka)}
 .win>header i:nth-child(3){margin-right:calc(var(--u)*.6)}
-.vp{overflow:hidden;aspect-ratio:16/9}.vpi{display:grid;place-items:center;background-image:radial-gradient(rgba(255,255,255,.1) 1.4px,transparent 1.6px);background-size:calc(var(--u)*1.8) calc(var(--u)*1.8)}.vpi svg{width:calc(var(--u)*7);height:calc(var(--u)*7);color:var(--ka)}.vp img{display:block;width:100%;height:100%;object-fit:cover}
+.vp{overflow:hidden;aspect-ratio:16/9}.ph h1:focus{outline:none}.vpi{display:grid;place-items:center;background-image:radial-gradient(rgba(255,255,255,.1) 1.4px,transparent 1.6px);background-size:calc(var(--u)*1.8) calc(var(--u)*1.8)}.vpi svg{width:calc(var(--u)*7);height:calc(var(--u)*7);color:var(--ka)}.vp img{display:block;width:100%;height:100%;object-fit:cover}
 .dots circle.t1{fill:var(--ks)}.dots circle.t2{fill:var(--km)}.dots circle.t3{fill:var(--ka)}
 .s1{grid-template-columns:40% 1fr}.s1 .dots{width:100%;height:auto}
 .s2{grid-template-columns:36% 1fr}
@@ -245,19 +245,19 @@ position:relative;aspect-ratio:2/1;container:reel/inline-size;background:var(--k
 @keyframes numA{0%{opacity:0;transform:translateY(28%)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22%)}}
 @keyframes numB{0%{opacity:0;transform:translateY(28%)}18%,100%{opacity:1;transform:none}}
 @keyframes hl{0%,20%{transform:none}25%,45%{transform:translateY(100%)}50%,70%{transform:translateY(200%)}75%,100%{transform:translateY(300%)}}
-.on .kl>span{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
-.on .ks,.on .flow .fn{animation:fade .6s ease-out both;animation-delay:var(--d,.5s)}
-.on .chipz span{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.8s + var(--i)*.12s)}
-.on .dots circle{animation:dot .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
-.on .dots circle.t1{animation:dot .9s cubic-bezier(.2,.8,.2,1) var(--d) both,tw .5s ease-in-out calc(var(--d) + 1.1s) infinite alternate}
-.on .n{animation:numA 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*1s) both}.on .n:last-child{animation-name:numB}
-.on .hl{animation:hl 4s cubic-bezier(.6,0,.2,1) both}
-.on .s3w{animation:inR .8s cubic-bezier(.2,.8,.2,1) .15s both}.on .s4w{animation:inL .8s cubic-bezier(.2,.8,.2,1) .15s both}
-.on .vp img{animation:kb 4.2s linear both}
-.on .phone{animation:pop .6s cubic-bezier(.3,1.3,.5,1) 1.2s both}
-.on .fl{animation:grow .5s ease-out both;animation-delay:var(--d)}
-.on .tt{animation:pop .5s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(.35s + var(--i)*.07s)}
-.on .wm span{animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i)*.05s)}
+.sc.on .kl>span{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.sc.on .ks,.sc.on .flow .fn{animation:fade .6s ease-out both;animation-delay:var(--d,.5s)}
+.sc.on .chipz span{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.8s + var(--i)*.12s)}
+.sc.on .dots circle{animation:dot .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.sc.on .dots circle.t1{animation:dot .9s cubic-bezier(.2,.8,.2,1) var(--d) both,tw .5s ease-in-out calc(var(--d) + 1.1s) infinite alternate}
+.sc.on .n{animation:numA 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*1s) both}.sc.on .n:last-child{animation-name:numB}
+.sc.on .hl{animation:hl 4s cubic-bezier(.6,0,.2,1) both}
+.sc.on .s3w{animation:inR .8s cubic-bezier(.2,.8,.2,1) .15s both}.sc.on .s4w{animation:inL .8s cubic-bezier(.2,.8,.2,1) .15s both}
+.sc.on .vp img{animation:kb 4.2s linear both}
+.sc.on .phone{animation:pop .6s cubic-bezier(.3,1.3,.5,1) 1.2s both}
+.sc.on .fl{animation:grow .5s ease-out both;animation-delay:var(--d)}
+.sc.on .tt{animation:pop .5s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(.35s + var(--i)*.07s)}
+.sc.on .wm span{animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i)*.05s)}
 .stage.hold .sc *,.stage.hold .sc{animation-play-state:paused!important}
 .stage.static .sc,.stage.static .sc *{animation:none!important}
 @media(max-width:640px){.stage{aspect-ratio:2/3}}
@@ -307,7 +307,7 @@ position:relative;aspect-ratio:2/1;container:reel/inline-size;background:var(--k
 .tl.key .cvr{height:280px}
 .cvr .ico{width:52px;height:52px;color:var(--ac)}
 .cvr.shot{background:#111}.cvr.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.tl:hover .cvr.shot img{transform:scale(1.04)}
+@media(prefers-reduced-motion:no-preference){.tl:hover .cvr.shot img{transform:scale(1.04)}}
 .tag{position:absolute;left:12px;top:12px;font:12px/1 var(--mono);padding:6px 10px;border-radius:999px;background:rgba(12,12,11,.8);color:#EFECE4}
 .tb .ct{font:12px var(--mono);color:var(--ac)}.tb h3{font-size:23px;letter-spacing:-.035em}
 .c-game{background-image:radial-gradient(var(--pt) 1.6px,transparent 1.8px);background-size:14px 14px}
@@ -382,7 +382,7 @@ footer .fm{font:12px/1.7 var(--mono);text-align:right;white-space:nowrap}
 <div class="mg rv"><figure class="mc wd"><div class="fr"><div class="scr"><img data-i="dd" alt="하늘길 택배 실제 게임 화면"></div><span class="tg2">실제 화면</span></div><figcaption class="cap"><div><b>실제 게임 화면</b><span>개인 프로젝트, 테스트 데이터로 실행</span></div><a class="rnd" href="https://github.com/DankangE/DroneDeliver" aria-label="하늘길 택배 코드 보기 (GitHub)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></figcaption></figure></div>
 </article>
 <article class="pjx" aria-labelledby="pj2">
-<div class="pjh rv"><div><p class="pn"><b>02</b><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span></p><h3 class="pt" id="pj2">Pulse<small>DroneData_Pipeline</small></h3></div>
+<div class="pjh rv"><div><p class="pn"><b>02</b><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span></p><h3 class="pt" id="pj2">데이터 수집 파이프라인<small>DroneData_Pipeline</small></h3></div>
 <div><p class="pd">항공고시보, 기상 실황과 예보, 일출·일몰 정보를 모으는 수집 파이프라인.</p><p class="mm">혼자 설계하고 구현 · 비공개 저장소 — NestJS / PostgreSQL / Drizzle / Docker<br>2026.08–11, 커밋 기준</p></div></div>
 <div class="mg rv"><figure class="mc wd"><div class="fr icf"><div class="ib"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div><span class="nt">비공개 저장소 · 화면 대신 아이콘</span></div><figcaption class="cap"><div><b>수집 파이프라인</b><span>수집기 4종, 원본과 파싱 결과를 버전으로 저장</span></div></figcaption></figure></div>
 </article>
@@ -433,7 +433,7 @@ footer .fm{font:12px/1.7 var(--mono);text-align:right;white-space:nowrap}
 <div class="shots"><div class="win s3w"><header><i></i><i></i><i></i>하늘길 택배, 실제 게임 화면</header><div class="vp"><img data-i="dd" alt=""></div></div>
 <div class="phone"><img data-i="dr" alt=""></div></div></div>
 
-<div class="sc s4" data-l="데이터 파이프라인"><div class="win s4w"><header><i></i><i></i><i></i>Pulse, 수집 파이프라인</header><div class="vp vpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div></div>
+<div class="sc s4" data-l="데이터 파이프라인"><div class="win s4w"><header><i></i><i></i><i></i>DroneData_Pipeline</header><div class="vp vpi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div></div>
 <div><h3 class="kh"><span class="kl"><span>모으고,</span></span><span class="kl"><span style="--d:.12s">쌓고,</span></span><span class="kl"><span style="--d:.24s"><em>보여줍니다.</em></span></span></h3>
 <div class="flow"><span class="fn" style="--d:.7s">수집기 4종</span><i class="fl" style="--d:.95s"></i><span class="fn" style="--d:1.15s">버전 저장</span><i class="fl" style="--d:1.4s"></i><span class="fn" style="--d:1.6s">조회 화면</span></div>
 <p class="ks" style="--d:1.9s">항공고시보 · 기상 실황과 예보 · 일출과 일몰</p></div></div>
@@ -563,7 +563,7 @@ const P=[
 {y:2026,p:'2026.10–12',t:'항공영상 교육용 로컬 앱',d:'AI 항공영상과 비행 리뷰 교육에 쓰는 로컬 설치형 앱.',s:'Python, FastAPI',v:'co',c:'tool',ic:'clapperboard'},
 {y:2026,p:'2026.09–12',t:'현장 운영 일정 웹앱',d:'촬영, 점검, 교육 일정과 인력·장비 배정을 한 캘린더에서 관리하는 사내용 웹앱. 휴대폰에서는 PWA와 안드로이드 앱으로 씁니다.',s:'JavaScript, Node.js, PWA',v:'co',c:'web',k:1,ic:'calendar-days'},
 {y:2026,p:'2026.09–11',t:'이커머스 내부 운영 시스템',d:'재고와 출고 운영을 위한 회사 백엔드. 혼자 설계하고 구현했습니다. 웹훅 중복 수신 방지와 DB 작업 큐(선점, 재시도, 회수)를 만들고, 같은 웹훅 10건을 동시에 받아도 1건만 저장되는지 통합 테스트로 검증했습니다. 실제 연동과 주문·재고 처리는 아직입니다.',s:'NestJS, Fastify, Kysely, PostgreSQL, Testcontainers',v:'co',c:'web',ic:'package'},
-{y:2026,p:'2026.08–11',t:'Pulse (DroneData_Pipeline)',d:'항공고시보(NOTAM), 기상 실황과 예보, 일출·일몰 정보를 모으는 수집 파이프라인. 혼자 설계하고 구현했습니다. 수집기 4종, 원본과 파싱 결과의 버전 저장, DB 제약과 lease로 실행 중복과 소유권을 관리합니다. 자동 기동, 복구, 관제 화면은 다음 단계입니다.',s:'NestJS, PostgreSQL, Drizzle, Docker, TypeScript',v:'priv',c:'data',ic:'database'},
+{y:2026,p:'2026.08–11',t:'DroneData_Pipeline',d:'항공고시보(NOTAM), 기상 실황과 예보, 일출·일몰 정보를 모으는 수집 파이프라인. 혼자 설계하고 구현했습니다. 수집기 4종, 원본과 파싱 결과의 버전 저장, DB 제약과 lease로 실행 중복과 소유권을 관리합니다. 자동 기동, 복구, 관제 화면은 다음 단계입니다.',s:'NestJS, PostgreSQL, Drizzle, Docker, TypeScript',v:'priv',c:'data',ic:'database'},
 {y:2026,p:'2026.07–08',t:'협업 노트 SaaS',d:'여러 사람이 한 문서를 함께 편집하는 노트 서비스.',s:'Next.js, Prisma, Tiptap, Clerk',v:'pub',c:'web',live:'dankang-note.vercel.app',g:['DankangNote'],ic:'notebook-pen'},
 {y:2026,p:'2026.06–12',t:'비행 기록 웹 서비스',d:'운영 중인 회사 서비스. 기획, 프론트엔드 전체, 주요 백엔드, 배포와 운영을 맡았습니다. DJI, ArduPilot, PX4 로그를 올리면 공통 비행 기록으로 정리해 지도와 3D로 재생하고, 폴더별 AI 리뷰·요약과 경력 PDF를 만듭니다. 큰 파일은 S3로 직접 올리고, API는 컨테이너로 배포합니다.',s:'Next.js, React, TanStack Query, Zustand, Express, TypeORM, PostgreSQL, Python, AWS',v:'co',c:'data',k:1,ic:'plane'},
 {y:2025,p:'2025.05–2026.10',t:'지도 기반 업무 시스템',d:'파일럿과 발주자를 잇는 회사 업무 시스템. 2인 공동 개발로 프론트엔드를 주도하고 관리자용 API를 함께 만들었습니다. 등록과 모집, 매칭과 전자계약, 실적 관리 흐름을 구현하고, 계약 상태가 바뀌면 프로젝트 진행 상태를 같은 트랜잭션에서 다시 계산하게 했습니다.',s:'React, Vite, MUI, OpenLayers, Express, TypeORM, PostgreSQL',v:'co',c:'data',k:1,ic:'map'},
@@ -580,7 +580,7 @@ const P=[
 {y:2023,p:'2023.08–10',t:'교육 과정 실습',d:'취업캠프 기간에 만든 데이터 분석과 웹 실습 자료.',s:'Python, Jupyter, Node.js',v:'pub',c:'learn',g:['Multicampus'],ic:'graduation-cap'},
 {y:2023,p:'2023.08–10',t:'협업 프로젝트와 미니 프로젝트',d:'교육 기간에 함께 만든 웹 프로젝트 두 개.',s:'HTML, JavaScript, EJS',v:'priv',c:'learn',ic:'users'},
 {y:2023,p:'2023.09',t:'React 연습',d:'컴포넌트와 상태 관리를 익힌 연습 저장소.',s:'React, SCSS',v:'pub',c:'learn',g:['React'],ic:'atom'},
-{y:2023,p:'2023.05–12',t:'첫 포트폴리오 사이트',d:'지금 이 주소에 올라가 있는 첫 버전.',s:'HTML, CSS, Swiper',v:'pub',c:'web',g:['DankangE.github.io'],ic:'globe'},
+{y:2023,p:'2023.05–12',t:'첫 포트폴리오 사이트',d:'2023년에 이 주소에 올렸던 첫 버전. 지금은 git 기록에 남아 있습니다.',s:'HTML, CSS, Swiper',v:'pub',c:'web',g:['DankangE.github.io'],ic:'globe'},
 {y:2023,p:'2023.03–06',t:'Java 연습',d:'문법과 객체지향을 익힌 연습 저장소.',s:'Java',v:'pub',c:'learn',g:['Java'],ic:'coffee'},
 {y:2018,p:'2018',t:'여름 여행 추천 사이트',d:'광운대학교 KW해커톤에서 만든 여름 여행 추천 사이트. 3등을 했습니다.',s:'',v:'award',c:'web',src:'이력서',ic:'trophy'}
 ];
@@ -611,7 +611,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if
 drawG();
 
 /* resume */
-const RM=['비행 기록 웹 서비스','지도 기반 업무 시스템','Pulse (DroneData_Pipeline)','이커머스 내부 운영 시스템','협업 노트 SaaS','하늘길 택배'];
+const RM=['비행 기록 웹 서비스','지도 기반 업무 시스템','DroneData_Pipeline','이커머스 내부 운영 시스템','협업 노트 SaaS','하늘길 택배'];
 $('#rs-pj').innerHTML=RM.map(t=>P.find(x=>x.t===t)).map(x=>`<div><h4>${x.t}</h4><p class="m">${when(x)}, ${B[x.v][0]}</p><p style="font-size:15px">${x.d}</p><p class="mu" style="margin-top:4px">${x.s}</p>${live(x)}</div>`).join('');
 $('#rs-rest').innerHTML=[
 ['게임','파일럿 키우기, 드론 키우기, FIT Manager 2027, 드론 서바이벌, NalidaGame(게임 통합 로비) (2026.11–12)'],
@@ -659,7 +659,7 @@ const paint=f=>{
   wps.forEach(w=>w.classList.toggle('hit',s>=+w.dataset.at-1));
 };
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-const FLY=9000,HOLD=2600;let t0=null,raf=0,seen=true,view='home';
+const FLY=9000,HOLD=2600;let t0=null,raf=0,seen=true,view='home',booted=false;
 const tick=ts=>{if(t0===null)t0=ts;const e=(ts-t0)%(FLY+HOLD),x=Math.min(1,e/FLY);prog=x<.5?2*x*x:1-(-2*x+2)**2/2;paint(prog);raf=requestAnimationFrame(tick)};
 const run=()=>{const go=!still.matches&&seen&&view==='home'&&!document.hidden;
   if(go&&!raf){t0=null;raf=requestAnimationFrame(tick)}else if(!go&&raf){cancelAnimationFrame(raf);raf=0}
@@ -681,7 +681,7 @@ const dotSvg=()=>{const W=21,H=15,cx=10,cy=7,R=[[4,3],[16,3],[4,11],[16,11]];let
   return `<svg class="dots" viewBox="0 0 210 150">${h}</svg>`};
 reel.querySelectorAll('[data-dots]').forEach(e=>e.innerHTML=dotSvg());
 reel.querySelector('#wm').innerHTML=[...'DankangE'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
-const TG=[['dd','하늘길 택배'],['i','plane','회사 · 비행 기록'],['fit','FIT Manager 2027'],['i','database','Pulse'],['i','map','회사 · 지도 업무'],['dr','드론 키우기'],
+const TG=[['dd','하늘길 택배'],['i','plane','회사 · 비행 기록'],['fit','FIT Manager 2027'],['i','database','데이터 파이프라인'],['i','map','회사 · 지도 업무'],['dr','드론 키우기'],
   ['i','file-text','문서 시안 도구'],['i','calendar-days','회사 · 일정 웹앱'],['ds','드론 서바이벌'],['i','package','회사 · 운영 백엔드'],['ae','AETHER'],['i','bot','회사 · AI 에이전트']];
 const OP={dr:'50% 38%',fit:'0 0',ae:'0 50%'};
 reel.querySelector('#tg').innerHTML=TG.map((t,i)=>t[0]==='i'?`<div class="tt ic" style="--i:${i}">${ico(t[1])}<span>${t[2]}</span></div>`:`<div class="tt" style="--i:${i}"><img data-i="${t[0]}" alt="" style="object-position:${OP[t[0]]||'50% 50%'}"><span>${t[1]}</span></div>`).join('');
@@ -728,10 +728,12 @@ const route_=()=>{const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'home
   if(/^y20\d\d$/.test(h))v='timeline';
   document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const changed=view!==v;view=v;document.title=(v==='home'?'':({timeline:'연표',gallery:'갤러리',resume:'이력서'})[v]+' - ')+'DankangE 포트폴리오';
+  const changed=view!==v,first=!booted;booted=true;view=v;document.title=(v==='home'?'':({timeline:'연표',gallery:'갤러리',resume:'이력서'})[v]+' - ')+'DankangE 포트폴리오';
   if(v==='home')build();run();reelRun();
+  if(changed&&!first){const hd=document.querySelector('#v-'+v+' h1');if(hd){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:true})}}
   if(changed&&!/^y20/.test(h))window.scrollTo(0,0);else if(/^y20/.test(h))document.getElementById(h)?.scrollIntoView();
 };
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1)||'home';if(h===view&&VIEWS.includes(h))window.scrollTo({top:0,behavior:still.matches?'auto':'smooth'})});
 addEventListener('hashchange',route_);route_();
 }
 </script>
