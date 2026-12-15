@@ -8,5 +8,5 @@
 - 로컬 확인: `python3 -m http.server 8000` 후 http://localhost:8000/
 - 2023년 첫 버전은 git 기록에 남아 있습니다.
 - 글꼴: Pretendard, JetBrains Mono, Hahmlet (SIL Open Font License 1.1, 라이선스 파일은 `assets/fonts/` 안). Hahmlet은 첫 문장 글자만 남긴 부분 글꼴입니다. 첫 문장을 바꾸면 `pyftsubset`으로 다시 만듭니다.
-- 회사 작업 샘플 화면: `docs/mock-screens/`의 HTML을 `render.mjs`로 찍어 `assets/img/sample-*.webp`로 저장합니다. 이름, 숫자, 날짜는 모두 지어낸 것이고 실제 서비스 화면이 아닙니다.
+- 회사 작업은 OneStop 데모 화면(가짜 데이터로 로컬 실행)을 빼고 글로만 소개합니다.
 - 공유 이미지 `assets/og.jpg`는 첫 화면 영상의 제목 장면을 1200×630으로 찍은 것입니다.
