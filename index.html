@@ -187,6 +187,8 @@ a.ix-row:hover{text-decoration:none}
 .tab[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .tab .num{color:var(--ink4);margin-left:4px}
 .all .ix-row{grid-template-columns:104px minmax(0,1fr) 112px 120px 128px;align-items:start}
+.all.noshot .ix-row{grid-template-columns:104px minmax(0,1fr) 112px 120px}
+.all.noshot .thc,.all.noshot .ix-head span:nth-child(5){display:none}
 .all .ix-name{display:block}
 .all .ix-desc{margin-top:3px;max-width:44em}
 .all .code{margin-top:6px}
@@ -253,6 +255,7 @@ footer a{color:var(--ink3)}
   .sel .ix-row{grid-template-columns:minmax(0,3fr) minmax(0,5fr) 112px}
   .sel .ix-when{display:none}
   .all .ix-row{grid-template-columns:96px minmax(0,1fr) 120px 112px}
+  .all.noshot .ix-row{grid-template-columns:96px minmax(0,1fr) 120px}
   .all .cat,.all .ix-head span:nth-child(3){display:none}
 }
 @media (max-width:1080px){.cw-grid{grid-template-columns:1fr}}
@@ -731,6 +734,7 @@ const row=x=>`<div class="ix-row" role="listitem">
 const drawG=()=>{
   $('#tabs').innerHTML=[['all','전체'],...Object.entries(C)].map(([k,l])=>`<button type="button" class="tab" data-f="${k}" aria-pressed="${F===k}">${l}<span class="num">${k==='all'?G.length:G.filter(x=>x.c===k).length}</span></button>`).join('');
   const list=F==='all'?G:G.filter(x=>x.c===F);
+  $('#all').classList.toggle('noshot',!list.some(x=>x.img));
   $('#all').innerHTML=`<div class="ix-row ix-head" aria-hidden="true"><span>기간</span><span>이름과 설명</span><span>분야</span><span>형태</span><span>화면</span></div><div role="list">${list.map(row).join('')}</div>`;
 };
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;drawG();$(`#tabs [data-f="${F}"]`).focus()});
