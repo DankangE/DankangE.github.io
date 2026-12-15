@@ -1,15 +1,16 @@
 // Renders each mock screen (*.html here) to assets/img/sample-<name>.webp at 1200x750.
 // Usage: PLAYWRIGHT=/path/to/node_modules/playwright node docs/mock-screens/render.mjs [name ...]
-// Needs cwebp on PATH. All data in the mocks is invented.
+// CHROMIUM=/path/to/chrome overrides the browser. Needs cwebp on PATH. All data in the mocks is invented.
 import { readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createRequire } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '../../assets/img');
-const pw = await import(process.env.PLAYWRIGHT || 'playwright');
-const chromium = pw.chromium || pw.default.chromium;
+const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
+const chromium = pw.chromium;
 const names = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(here).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
