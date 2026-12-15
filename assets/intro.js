@@ -10,6 +10,9 @@ if (root && (reduce || (hash && hash !== 'home'))) {
   root.remove();
 } else if (root) {
   html.classList.add('intro-on');
+  /* keep Tab on the Skip button while the film covers the page */
+  const behind = [...document.body.children].filter(e => e !== root && e.tagName !== 'SCRIPT');
+  behind.forEach(e => { e.inert = true; });
 
   const BPM = 96, SPB = 60 / BPM, END = 27; /* opening holds one extra beat; later plates run on b - 1, and after the OneStop plate on b - 4 */
   const cv = root.querySelector('canvas');
@@ -418,6 +421,7 @@ if (root && (reduce || (hash && hash !== 'home'))) {
   function finish() {
     if (done) return; done = true; running = false;
     root.classList.add('out'); html.classList.remove('intro-on');
+    behind.forEach(e => { e.inert = false; });
     removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); removeEventListener('touchstart', onTs); removeEventListener('touchmove', onTm);
     setTimeout(() => { ro.disconnect(); root.remove(); }, 650);
   }

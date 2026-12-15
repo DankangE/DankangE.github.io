@@ -48,6 +48,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thic
 .code{font-family:var(--mono);font-size:12.5px;line-height:1.6;letter-spacing:0;color:var(--ink3)}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip-path:none;z-index:60;padding:8px 14px;border-radius:8px;background:var(--s1,#0f1011);color:var(--ink,#f7f8f8);border:1px solid var(--line,#23252a)}
 .wrap{max-width:calc(var(--wrap) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
 
 /* ---------- top nav ---------- */
@@ -236,7 +237,7 @@ footer a{color:var(--ink3)}
   .sel .ix-row{grid-template-columns:minmax(0,3fr) minmax(0,5fr) 112px}
   .sel .ix-when{display:none}
   .all .ix-row{grid-template-columns:96px minmax(0,1fr) 120px 112px}
-  .all .cat{display:none}
+  .all .cat,.all .ix-head span:nth-child(3){display:none}
 }
 @media (max-width:860px){
   :root{--gut:20px}
@@ -707,7 +708,7 @@ $('#rs-rest').innerHTML=[
 /* ---- router ---- */
 const VIEWS=['home','gallery','timeline','resume'];
 const go=()=>{
-  const h=decodeURIComponent(location.hash.slice(1))||'home';
+  let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){h=''}h=h||'home';
   let v=VIEWS.includes(h)?h:null, target=null;
   if(!v){target=document.getElementById(h);const sec=target&&target.closest('[data-view]');v=sec?sec.dataset.view:'home'}
   document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
