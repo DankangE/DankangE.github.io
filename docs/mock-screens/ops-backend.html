@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#e9ebef}
+.wrapx{padding:28px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;height:750px}
+.term{background:#0f1115;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;background:#1a1d24;color:#8a91a1;font-size:12px}
+.tb i{width:11px;height:11px;border-radius:50%;background:#3a3f4b}
+.tb span{margin-left:10px}
+pre{margin:0;padding:14px 16px;font:12.2px/1.62 "JetBrains Mono","Pretendard Variable",ui-monospace,monospace;color:#c9ced8;white-space:pre-wrap;word-break:break-all}
+.ok{color:#5fd38d}.dim{color:#6b7385}.y{color:#f2c46d}.b{color:#7fb0ff}.w{color:#fff;font-weight:600}.r{color:#ff7b7b}
+.right{display:flex;flex-direction:column;gap:18px}
+</style></head><body><div class="sample">샘플 화면 · 가짜 데이터</div><div class="wrapx">
+<div class="term"><div class="tb"><i></i><i></i><i></i><span>통합 테스트 · 임시 PostgreSQL 컨테이너</span></div><pre><span class="dim">$</span> <span class="w">pnpm test:int</span>
+<span class="dim">▸ 테스트용 postgres:17 컨테이너 시작 (임시 포트 55xxx)</span>
+<span class="dim">▸ 마이그레이션 14개 적용</span>
+
+<span class="b">webhook-inbox.int-spec.ts</span>
+  <span class="ok">✓</span> 같은 주문 웹훅 10건을 동시에 받으면 1건만 저장 <span class="dim">(412 ms)</span>
+  <span class="ok">✓</span> 서명이 틀린 웹훅은 저장하지 않고 401 <span class="dim">(38 ms)</span>
+  <span class="ok">✓</span> 이미 처리한 이벤트 ID는 200으로 받고 무시 <span class="dim">(21 ms)</span>
+
+<span class="b">job-queue.int-spec.ts</span>
+  <span class="ok">✓</span> 작업자 2명이 동시에 집어도 한 작업은 한 명만 선점 <span class="dim">(267 ms)</span>
+  <span class="ok">✓</span> 실패한 작업은 1·4·16초 간격으로 재시도 <span class="dim">(95 ms)</span>
+  <span class="ok">✓</span> 3회 실패하면 보류함으로 이동 <span class="dim">(64 ms)</span>
+  <span class="ok">✓</span> 선점이 만료된 작업은 회수해 다시 대기열로 <span class="dim">(133 ms)</span>
+
+<span class="b">outbox.int-spec.ts</span>
+  <span class="ok">✓</span> 트랜잭션이 롤백되면 내보낼 이벤트도 남지 않음 <span class="dim">(48 ms)</span>
+  <span class="y">○</span> 외부 쇼핑몰 실제 연동 <span class="dim">(아직 없음, 건너뜀)</span>
+
+<span class="w">테스트 8개 통과</span>, <span class="y">1개 건너뜀</span> <span class="dim">· 6.8초</span></pre></div>
+<div class="right">
+<div class="term"><div class="tb"><i></i><i></i><i></i><span>작업 큐 조회</span></div><pre><span class="dim">ops=#</span> <span class="w">select state, count(*) from job group by 1;</span>
+<span class="dim"> state     | count
+-----------+-------</span>
+ queued    |    12
+ leased    |     3
+ retrying  |     2
+ parked    |     1
+ done      |  1,284
+<span class="dim">(5 rows)</span></pre></div>
+<div class="term" style="flex:1"><div class="tb"><i></i><i></i><i></i><span>웹훅 수신 기록</span></div><pre><span class="dim">ops=#</span> <span class="w">select event_id, kind, received from inbox
+       order by received desc limit 6;</span>
+<span class="dim"> event_id     | kind            | received</span>
+ evt_sample_31 | order.paid      | 12-14 10:02:11
+ evt_sample_30 | order.paid      | 12-14 10:02:11
+ evt_sample_29 | order.cancelled | 12-14 09:58:40
+ evt_sample_28 | order.paid      | 12-14 09:51:07
+ evt_sample_27 | order.shipped   | 12-14 09:44:52
+ evt_sample_26 | order.paid      | 12-14 09:40:19
+<span class="dim">(6 rows)</span></pre></div>
+</div></div></body></html>

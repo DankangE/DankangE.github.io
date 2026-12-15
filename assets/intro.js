@@ -1,4 +1,4 @@
-/* 스스로 움직이는 개발자: full-screen opening film drawn on canvas, played on every visit to Home.
+/* 생각을 현실로 만드는 개발자: full-screen opening film drawn on canvas, played on every visit to Home.
    One plain line links the pieces of work; no controls, no sound. */
 {
 const root = document.getElementById('intro');
@@ -20,10 +20,11 @@ if (root && (reduce || (hash && hash !== 'home'))) {
   const skipBtn = root.querySelector('.iskip');
 
   /* palette: the site's night and lavender, one warm signal ink, one paper */
-  const NIGHT = '#010102', PAPER = '#eceef8', INK = '#f7f8f8', INK3 = '#8a8f98', LINE = '#23252a';
+  const NIGHT = '#010102', PAPER = '#eceef8', INK = '#f7f8f8', INK2 = '#d0d6e0', INK3 = '#8a8f98', LINE = '#23252a';
   const LAV = '#828fff', LAV2 = '#5e6ad2', WARM = '#ff6b4a', DARK = '#010102';
   const SANS = '"Pretendard Variable", Pretendard, system-ui, sans-serif';
   const MONO = '"JetBrains Mono", "Pretendard Variable", ui-monospace, monospace';
+  const DISPLAY = 'Hahmlet, "Noto Serif KR", AppleMyungjo, serif';
 
   let W = 0, H = 0, U = 0, portrait = false, dpr = 1;
   const size = () => {
@@ -130,26 +131,30 @@ if (root && (reduce || (hash && hash !== 'home'))) {
   }
 
   /* ---------- plates ---------- */
-  const WORDS_L = [['스스로', 0], ['움직이는', 0], ['개발자', 1]], WORDS_P = [['스스로', 0], ['움직이는', 1], ['개발자', 2]], WT = [1.0, 1.5, 2.0];
+  /* the title: each word arrives thin, like a thought, and settles into print; 생각을 stays light */
+  const WORDS = [['생각을', 0, 300], ['현실로', 0, 700], ['만드는', 1, 700], ['개발자', 1, 700]], WT = [0.95, 1.35, 1.75, 2.15];
 
   function s0(b) { /* opening: a point, a line, the sentence */
     ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
-    const words = portrait ? WORDS_P : WORDS_L, nl = portrait ? 3 : 2;
+    const words = WORDS, nl = 2, lh = 1.16;
     const cx = W / 2, cy = H * (portrait ? 0.6 : 0.62);
-    const rows = []; words.forEach(([w, r]) => (rows[r] = rows[r] ? rows[r] + ' ' + w : w));
-    ctx.font = font(100, 800); const widest = Math.max(...rows.map(r => ctx.measureText(r).width));
-    const px = Math.min(100 * W * (portrait ? 0.84 : 0.8) / widest, H * (portrait ? 0.4 : 0.46) / nl / 1.08);
+    /* lay out at the final weights so a word never shifts while its weight changes */
+    const wordW = (s, wt, px) => { ctx.font = font(px, wt, DISPLAY); return ctx.measureText(s).width; };
+    const spW = px => { ctx.font = font(px, 700, DISPLAY); return ctx.measureText(' ').width; };
+    const rowW = (r, px) => { const ws = words.filter(x => x[1] === r); return ws.reduce((a, [s, , wt]) => a + wordW(s, wt, px), 0) + spW(px) * (ws.length - 1); };
+    const widest = Math.max(rowW(0, 100), rowW(1, 100));
+    const px = Math.min(100 * W * (portrait ? 0.86 : 0.72) / widest, H * (portrait ? 0.34 : 0.44) / nl / lh);
     const half = eo(pr(b, 0.6, 0.9)) * W / 2;
     if (half > 0) { ctx.strokeStyle = LAV; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - half, cy); ctx.lineTo(cx + half, cy); ctx.stroke(); }
     dot(cx, cy, Math.max(6, U * 0.7) * bo(pr(b, 0, 0.5)), WARM);
-    ctx.font = font(px, 800); const sp = ctx.measureText(' ').width;
-    const rowX = rows.map(r => cx - ctx.measureText(r).width / 2), cur = rowX.slice();
-    words.forEach(([w, r], i) => {
-      ctx.font = font(px, 800); const ww = ctx.measureText(w).width, x = cur[r]; cur[r] += ww + sp;
-      const t = pr(b, WT[i], 0.5); if (t <= 0) return;
-      const y = cy - px * 0.32 - (nl - 1 - r) * px * 1.08;
-      ctx.save(); ctx.translate(x + ww / 2, y - px * 0.35); ctx.scale(bo(t), bo(t));
-      riso(w, 0, px * 0.35, px, INK, LAV2, { w: 800, a: 'center' }); ctx.restore();
+    const sp = spW(px), cur = [cx - rowW(0, px) / 2, cx - rowW(1, px) / 2];
+    words.forEach(([w, r, wt], i) => {
+      const ww = wordW(w, wt, px), x = cur[r]; cur[r] += ww + sp;
+      const t = pr(b, WT[i], 0.8); if (t <= 0) return;
+      const k = eo(t), y = cy - px * 0.34 - (nl - 1 - r) * px * lh + (1 - k) * px * 0.14;
+      const o = { w: Math.round(lerp(120, wt, k)), fam: DISPLAY, a: 'center', alpha: cl(t * 1.8) };
+      if (wt < 500) text(w, x + ww / 2, y, px, { ...o, c: INK2 });
+      else { text(w, x + ww / 2 + Math.max(2, px * 0.03) * k, y + Math.max(2, px * 0.03) * 0.7 * k, px, { ...o, c: LAV2, alpha: o.alpha * k }); text(w, x + ww / 2, y, px, { ...o, c: INK }); }
     });
     const gp = portrait ? 13 : Math.max(13, U * 1.05), gy = cy + gp * 2.6;
     text(typed('남찬호, 2023년부터 2026년까지의 작업', pr(b, 2.4, 1)), cx, gy, gp, { fam: MONO, c: INK, a: 'center' });
@@ -442,7 +447,7 @@ if (root && (reduce || (hash && hash !== 'home'))) {
   }
   /* make sure the glyphs the canvas needs are loaded before the clock starts */
   const loads = [];
-  document.fonts.forEach(f => { if (/Pretendard|JetBrains/.test(f.family)) loads.push(f.load().catch(() => {})); });
+  document.fonts.forEach(f => { if (/Pretendard|JetBrains|Hahmlet/.test(f.family)) loads.push(f.load().catch(() => {})); });
   Promise.race([Promise.all(loads), new Promise(r => setTimeout(r, 1500))]).then(() => {
     if (done) return;
     t0 = performance.now(); running = true; root.style.background = 'transparent';

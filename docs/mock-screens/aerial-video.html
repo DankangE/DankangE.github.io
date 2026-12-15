@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#f2f1ee}
+.app{grid-template-rows:48px 1fr}
+.logo{width:22px;height:22px;border-radius:6px;background:#c2410c;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.main{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{padding:14px}
+.card h4{font-size:12px;color:#6b7280;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.prompt{border:1px solid #e3e6ea;border-radius:8px;padding:10px;font-size:13px;line-height:1.6;min-height:96px;background:#fcfcfb}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.photos div{position:relative;aspect-ratio:1;border-radius:7px;overflow:hidden}
+.photos span{position:absolute;left:4px;top:3px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opts div{border:1px solid #e3e6ea;border-radius:8px;padding:7px 9px}.opts small{display:block;color:#6b7280;font-size:10.5px}.opts b{font-weight:620}
+.player{position:relative;border-radius:12px;overflow:hidden;background:#111;flex:1;min-height:0}
+.player svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;display:flex;align-items:center;gap:12px;font-size:12px}
+.trk{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);position:relative}.trk b{position:absolute;left:0;top:0;bottom:0;width:41%;background:#fb923c;border-radius:2px}
+.prog{display:flex;align-items:center;gap:12px}.pb{flex:1;height:8px;border-radius:4px;background:#ece9e4;overflow:hidden}.pb b{display:block;height:100%;width:63%;background:#c2410c}
+.route{height:120px;position:relative;border-radius:8px;overflow:hidden;background:#e7ebe2}.route svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="sample">샘플 화면 · 가짜 데이터</div><div class="app">
+<div class="bar"><span class="logo">F</span><b>항공영상 실습</b><span class="muted">이 컴퓨터에서 실행 · 교육용</span><span class="sp"></span><span class="chip">실습반 B · 4주차</span><span class="avatar">교C</span></div>
+<div class="main"><div class="col">
+<div class="card"><h4>장면 설명 <span>한국어로 써도 됩니다</span></h4><div class="prompt">가상역 광장에서 출발해 강을 따라 천천히 상승하며 샘플 산업단지 쪽으로 이동하는 저녁 무렵의 항공 장면. 카메라는 앞을 보고, 흔들림 없이.</div></div>
+<div class="card"><h4>참고 사진 <span class="num">5장 · 순서대로</span></h4><div class="photos" id="ph"></div></div>
+<div class="card"><h4>출력</h4><div class="opts num"><div><small>해상도</small><b>512×320</b></div><div><small>초당 프레임</small><b>24</b></div><div><small>길이</small><b>10초</b></div></div></div>
+<div class="card"><h4>비행 계획선 <span>손으로 그린 선 · 참고용</span></h4><div class="route"><svg id="rt" viewBox="0 0 340 120" preserveAspectRatio="none"></svg></div></div>
+</div>
+<div class="col"><div class="player"><svg id="pl" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"></svg><div class="ctl num"><span>▶</span><span>00:04</span><div class="trk"><b></b></div><span>00:10</span><span>MP4 저장</span></div></div>
+<div class="card prog"><b style="font-weight:620">새 영상 생성 중</b><div class="pb"><b></b></div><span class="num muted">152 / 241 프레임 · 약 1분 남음</span><span class="btn">취소</span></div></div>
+</div></div>
+<script>
+const grad=(a,b,c)=>'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs>';
+document.getElementById('pl').innerHTML=grad('#2b2f4f','#d9825b','#3a3a30')+'<rect width="800" height="500" fill="url(#sky)"/><circle cx="560" cy="250" r="40" fill="#ffd6a0" opacity=".85"/><path d="M0 300 L120 270 L230 290 L340 250 L470 285 L600 260 L800 290 L800 500 L0 500Z" fill="#3c3a42"/><path d="M0 360 L800 330 L800 500 L0 500Z" fill="#2a2b2e"/><path d="M-20 500 C 200 420, 330 390, 420 360 C 520 330, 650 320, 820 330" stroke="#e7b48a" stroke-width="26" fill="none" opacity=".55"/>'+Array.from({length:40},(_, i)=>'<rect x="'+(i*53%780)+'" y="'+(372+i*17%110)+'" width="'+(10+i%5*5)+'" height="'+(8+i%4*6)+'" fill="#fbbf74" opacity="'+(.25+i%3*.2)+'"/>').join('');
+const ph=['#7aa6d8,#e9d6b8','#86b49a,#d8cfa2','#9db2c9,#c9b7a4','#b0a6c9,#e6c79c','#8fb7c4,#d7c08c'];
+document.getElementById('ph').innerHTML=ph.map((c,i)=>{const [a,b]=c.split(',');return '<div style="background:linear-gradient(180deg,'+a+' 0 55%,'+b+' 55%)"><span>'+(i+1)+'</span></div>'}).join('');
+document.getElementById('rt').innerHTML='<path d="M0 90 C 90 70, 150 100, 340 40" stroke="#c4d8ec" stroke-width="14" fill="none"/><path d="M30 96 C 100 80, 160 60, 230 52 S 310 30, 320 24" stroke="#c2410c" stroke-width="3" fill="none" stroke-dasharray="6 5"/><circle cx="30" cy="96" r="5" fill="#16a34a"/><circle cx="320" cy="24" r="5" fill="#c2410c"/><text x="40" y="112" font-size="10" fill="#4b5563">가상역</text><text x="250" y="20" font-size="10" fill="#4b5563">샘플 산업단지</text>';
+</script></body></html>

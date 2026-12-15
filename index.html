@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>남찬호 포트폴리오</title>
+<title>남찬호 포트폴리오 · 생각을 현실로 만드는 개발자</title>
 <meta name="description" content="웹 개발자 남찬호(DankangE)의 포트폴리오. 드론 서비스의 프론트엔드와 백엔드, 데이터 파이프라인, 웹 게임 작업을 작업 목록, 연표, 이력서로 정리했습니다.">
 <meta name="theme-color" content="#010102">
 <link rel="canonical" href="https://dankange.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/hahmlet/hahmlet-title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dankange.github.io/">
 <meta property="og:title" content="남찬호 DankangE 포트폴리오">
-<meta property="og:description" content="스스로 움직이는 개발자. 드론 서비스의 웹 화면과 API, 데이터 수집, 웹 게임 작업.">
+<meta property="og:description" content="생각을 현실로 만드는 개발자. 드론 서비스의 웹 화면과 API, 데이터 수집, 웹 게임 작업.">
 <meta property="og:image" content="https://dankange.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +31,7 @@
   /* accent */
   --ac:#5e6ad2;--ac-hi:#828fff;--ac-line:rgba(130,143,255,.55);
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --display:Hahmlet,"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif;
   --mono:"JetBrains Mono","Pretendard Variable",ui-monospace,"SF Mono",Menlo,monospace;
   --r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;
   --wrap:1200px;--gut:32px;
@@ -90,8 +92,10 @@ a.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip-path:no
 
 /* ---------- home: intro ---------- */
 .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;padding:72px 0 80px;align-items:end}
-.intro h1{font-size:36px;font-weight:600;line-height:1.3;letter-spacing:-.026em;color:var(--ink);max-width:19em}
-.intro .lede{margin-top:20px;font-size:17px;line-height:1.65;color:var(--ink3);max-width:34em}
+.intro h1{font:700 64px/1.14 var(--display);letter-spacing:-.03em;color:var(--ink);font-kerning:normal}
+.intro h1 .soft{font-weight:300;color:var(--ink2)}
+.intro .who{margin-top:24px;font-size:20px;font-weight:560;line-height:1.5;letter-spacing:-.016em;color:var(--ink);max-width:26em}
+.intro .lede{margin-top:12px;font-size:17px;line-height:1.65;color:var(--ink3);max-width:34em}
 .intro .acts{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
 .facts{border-top:1px solid var(--line)}
 .facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
@@ -148,6 +152,14 @@ a.ix-row:hover{text-decoration:none}
 .notes li p{font-size:15.5px;line-height:1.65;color:var(--ink2)}
 .notes .fine{padding-top:14px;font-size:13px;color:var(--ink4)}
 
+/* ---------- other company work ---------- */
+.cowork{margin-top:24px;padding-top:56px;border-top:1px solid var(--line)}
+.cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.cw h3{margin-top:18px;font-size:18px;font-weight:590;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.cw .sum{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.cw .spec{margin-top:16px}
+.cw .shot figcaption{flex-direction:column;gap:2px;font-size:12.5px}
+
 /* ---------- ways of working ---------- */
 .how{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:8px}
@@ -178,7 +190,9 @@ a.ix-row:hover{text-decoration:none}
 .all .when{font-size:13px;color:var(--ink3);padding-top:2px;white-space:nowrap}
 .all .cat{font-size:13px;color:var(--ink3);padding-top:2px}
 .all .th{display:block;width:128px;aspect-ratio:16/10;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);background:var(--s2)}
+.all .th{position:relative}
 .all .th img{width:100%;height:100%;object-fit:cover}
+.all .th em{position:absolute;left:4px;bottom:4px;padding:3px 5px;border-radius:4px;background:rgba(1,1,2,.8);color:var(--ink);font:600 10px/1 var(--sans);font-style:normal}
 .foot-note{padding:24px 0 96px;font-size:13px;color:var(--ink4);max-width:52em}
 
 /* ---------- timeline ---------- */
@@ -239,11 +253,15 @@ footer a{color:var(--ink3)}
   .all .ix-row{grid-template-columns:96px minmax(0,1fr) 120px 112px}
   .all .cat,.all .ix-head span:nth-child(3){display:none}
 }
+@media (max-width:1080px){.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   :root{--gut:20px}
+  .cw-grid{grid-template-columns:1fr;gap:36px}
+  .cowork{padding-top:40px}
   .intro{grid-template-columns:1fr;padding:40px 0 56px;gap:32px}
-  .intro h1{font-size:26px;line-height:1.38}
-  .intro .lede{font-size:16px;margin-top:14px}
+  .intro h1{font-size:44px;line-height:1.16}
+  .intro .who{font-size:17.5px;margin-top:18px}
+  .intro .lede{font-size:16px;margin-top:10px}
   .case,.contact{grid-template-columns:1fr;gap:24px}
   .case{padding:40px 0 44px}
   .cases{margin-top:72px}
@@ -312,7 +330,7 @@ footer a{color:var(--ink3)}
 <body>
 <div id="intro" role="region" aria-label="소개 영상">
   <canvas aria-hidden="true"></canvas>
-  <p class="sr">스스로 움직이는 개발자. 남찬호의 작업을 로그 시각화 서비스, 업무 시스템, 게임 네 편, OneStop 일정 웹앱, 데이터 수집 순으로 보여 주는 약 17초 영상입니다.</p>
+  <p class="sr">생각을 현실로 만드는 개발자. 남찬호의 작업을 로그 시각화 서비스, 업무 시스템, 게임 네 편, OneStop 일정 웹앱, 데이터 수집 순으로 보여 주는 약 17초 영상입니다.</p>
   <button type="button" class="ictl iskip">건너뛰기</button>
 </div>
 <a class="sr" href="#main">본문으로 건너뛰기</a>
@@ -336,7 +354,8 @@ footer a{color:var(--ink3)}
 
   <div class="intro">
     <div>
-      <h1 id="h-home">드론 서비스 회사에서 웹 서비스의 화면과 API를 만들고 운영하는 개발자 남찬호입니다.</h1>
+      <h1 id="h-home"><span class="soft">생각을</span> 현실로<br>만드는 개발자</h1>
+      <p class="who">드론 서비스 회사에서 웹 서비스의 화면과 API를 만들고 운영하는 남찬호입니다.</p>
       <p class="lede">웹 UI 솔루션 회사의 기술지원으로 일을 시작했습니다. 고객사의 화면 오류와 데이터 통신 문제를 재현하고 원인을 찾던 일이, 지금은 서비스의 기획과 개발, 운영으로 이어졌습니다.</p>
       <div class="acts">
         <a class="btn pri" href="#resume">이력서 보기</a>
@@ -372,20 +391,22 @@ footer a{color:var(--ink3)}
         <h3 id="t-flight">비행 기록 웹 서비스</h3>
         <p class="sum">드론 비행 로그를 올리면 지도와 3D로 비행을 다시 보여 주는, 운영 중인 회사 서비스입니다.</p>
         <dl class="spec">
+          <div><dt>문제</dt><dd>비행 로그는 기체마다 형식이 달라, 언제 어디를 어떻게 날았는지 한눈에 보기 어렵습니다.</dd></div>
           <div><dt>역할</dt><dd>기획, 프론트엔드 전체, 주요 백엔드, 배포와 운영</dd></div>
           <div><dt>기간</dt><dd class="num">2026.06–12</dd></div>
           <div><dt>기술</dt><dd class="code">Next.js, React, TanStack Query, Zustand, Express, TypeORM, PostgreSQL, Python, AWS</dd></div>
         </dl>
+        <div class="sub">
+          <div><h4>로그 정리와 재생</h4><p>DJI, ArduPilot, PX4 로그를 올리면 공통 비행 기록으로 정리해 지도와 3D로 재생합니다.</p></div>
+          <div><h4>휴대폰 화면</h4><p>휴대폰에서 기록 목록이 지도를 가리지 않도록 패널 높이를 세 단계로 나눴습니다.</p></div>
+          <div><h4>리뷰와 출력물</h4><p>폴더별 AI 리뷰·요약과 경력 PDF를 만듭니다. 화면과 읽는 방식이 다른 출력물은 PDF 전용 양식을 따로 만들었습니다.</p></div>
+          <div><h4>업로드와 배포</h4><p>큰 파일은 S3로 직접 올리고, API는 컨테이너로 배포합니다.</p></div>
+        </div>
       </div>
-      <div class="notes">
-        <ul>
-          <li><b>로그 정리와 재생</b><p>DJI, ArduPilot, PX4 로그를 올리면 공통 비행 기록으로 정리해 지도와 3D로 재생합니다.</p></li>
-          <li><b>휴대폰 화면</b><p>휴대폰에서 기록 목록이 지도를 가리지 않도록 패널 높이를 세 단계로 나눴습니다.</p></li>
-          <li><b>리뷰와 출력물</b><p>폴더별 AI 리뷰·요약과 경력 PDF를 만듭니다. 화면과 읽는 방식이 다른 출력물은 PDF 전용 양식을 따로 만들었습니다.</p></li>
-          <li><b>업로드와 배포</b><p>큰 파일은 S3로 직접 올리고, API는 컨테이너로 배포합니다.</p></li>
-        </ul>
-        <p class="fine">회사 업무라 화면과 이름은 싣지 않았습니다.</p>
-      </div>
+      <figure class="shot">
+        <img src="assets/img/sample-flight-log.webp" width="1200" height="750" alt="비행 기록 서비스 샘플 화면. 왼쪽에 폴더와 가짜 비행 기록 목록, 가운데 지도에 점검 구역을 왕복한 비행 경로와 비행 시간·고도·거리, 아래에 고도 그래프, 오른쪽 아래에 휴대폰 화면이 보인다" loading="lazy" decoding="async">
+        <figcaption><span><b>샘플 화면</b></span><span>가짜 이름·숫자·날짜로 새로 그린 화면, 실제 서비스 화면 아님</span></figcaption>
+      </figure>
     </article>
 
     <article class="case" id="cs-deliver" aria-labelledby="t-deliver">
@@ -410,18 +431,20 @@ footer a{color:var(--ink3)}
         <h3 id="t-map">지도 기반 업무 시스템</h3>
         <p class="sum">파일럿과 발주자를 잇는 회사 업무 시스템입니다.</p>
         <dl class="spec">
+          <div><dt>문제</dt><dd>드론 작업을 맡길 사람과 맡을 파일럿이 서로를 찾고 계약하고 실적을 남기는 과정을 한곳에 모아야 했습니다.</dd></div>
           <div><dt>역할</dt><dd>2인 공동 개발. 프론트엔드를 주도하고 관리자용 API를 함께 만들었습니다.</dd></div>
           <div><dt>기간</dt><dd class="num">2025.05–2026.10</dd></div>
           <div><dt>기술</dt><dd class="code">React, Vite, MUI, OpenLayers, Express, TypeORM, PostgreSQL</dd></div>
         </dl>
+        <div class="sub">
+          <div><h4>업무 흐름</h4><p>등록과 모집, 매칭과 전자계약, 실적 관리 흐름을 구현했습니다.</p></div>
+          <div><h4>상태 계산</h4><p>계약 상태가 바뀌면 프로젝트 진행 상태를 같은 트랜잭션에서 다시 계산하게 했습니다.</p></div>
+        </div>
       </div>
-      <div class="notes">
-        <ul>
-          <li><b>업무 흐름</b><p>등록과 모집, 매칭과 전자계약, 실적 관리 흐름을 구현했습니다.</p></li>
-          <li><b>상태 계산</b><p>계약 상태가 바뀌면 프로젝트 진행 상태를 같은 트랜잭션에서 다시 계산하게 했습니다.</p></li>
-        </ul>
-        <p class="fine">회사 업무라 화면과 이름은 싣지 않았습니다.</p>
-      </div>
+      <figure class="shot">
+        <img src="assets/img/sample-matching.webp" width="1200" height="750" alt="지도 기반 업무 시스템 샘플 화면. 왼쪽에 가짜 프로젝트 목록과 상태, 가운데 지도에 상태별 색으로 칠한 필지, 오른쪽에 등록부터 실적까지의 단계와 지원한 파일럿 네 명의 적합도가 보인다" loading="lazy" decoding="async">
+        <figcaption><span><b>샘플 화면</b></span><span>가짜 이름·숫자·날짜로 새로 그린 화면, 실제 서비스 화면 아님</span></figcaption>
+      </figure>
     </article>
 
     <article class="case" id="cs-games" aria-labelledby="t-games">
@@ -455,6 +478,8 @@ footer a{color:var(--ink3)}
         <h3 id="t-onestop">OneStop</h3>
         <p class="sum">드론 운영 팀이 촬영·점검·교육·정비·대여 일정을 한 캘린더에서 잡고, 사람·외부 조종사·기체·차량을 배정하고, 매칭 파일럿 정산까지 보는 웹앱입니다. 화면 이름은 nalidaplan입니다.</p>
         <dl class="spec">
+          <div><dt>문제</dt><dd>일정, 사람·기체·차량 배정, 외부 조종사 정산을 따로 관리하면 겹치거나 빠지기 쉽습니다.</dd></div>
+          <div><dt>역할</dt><dd>혼자 설계하고 구현</dd></div>
           <div><dt>형태</dt><dd>회사 업무</dd></div>
           <div><dt>기간</dt><dd class="num">2026.09–12</dd></div>
           <div><dt>기술</dt><dd class="code">Node.js 22+ (런타임 의존성 없음), JavaScript, SQLite, PostgreSQL, PWA, Capacitor</dd></div>
@@ -512,6 +537,54 @@ footer a{color:var(--ink3)}
     </article>
   </div>
 
+  <section class="cowork" aria-labelledby="h-cw">
+    <div class="sec-head"><h2 class="h-sec" id="h-cw">그 밖의 회사 작업</h2><p>샘플 화면, 가짜 데이터</p></div>
+    <div class="cw-grid">
+      <article class="cw" aria-labelledby="t-lobby">
+        <figure class="shot">
+          <img src="assets/img/sample-game-lobby.webp" width="1200" height="750" alt="게임 통합 로비 샘플 화면. 가짜 닉네임으로 로그인한 로비에 게임 카드 여섯 장과 이번 주 순위, 내 저장 기록이 보인다" loading="lazy" decoding="async">
+          <figcaption><span><b>샘플 화면</b></span><span>가짜 닉네임과 기록으로 새로 그린 화면</span></figcaption>
+        </figure>
+        <h3 id="t-lobby">게임 통합 로비</h3>
+        <p class="sum">계정 하나로 여러 웹게임에 들어가는 로그인·닉네임·로비 서버입니다.</p>
+        <dl class="spec">
+          <div><dt>문제</dt><dd>게임마다 계정과 저장이 따로면, 새 게임을 낼 때마다 로그인과 진행 저장을 다시 만들어야 합니다.</dd></div>
+          <div><dt>역할</dt><dd>혼자 설계하고 구현</dd></div>
+          <div><dt>기간</dt><dd class="num">2026.11–12</dd></div>
+          <div><dt>기술</dt><dd class="code">Node.js, PostgreSQL, Docker</dd></div>
+        </dl>
+      </article>
+      <article class="cw" aria-labelledby="t-ops">
+        <figure class="shot">
+          <img src="assets/img/sample-ops-backend.webp" width="1200" height="750" alt="이커머스 내부 운영 시스템 샘플 화면. 통합 테스트 결과에서 같은 웹훅 10건을 동시에 받아도 1건만 저장되는 테스트가 통과하고, 작업 큐 상태와 웹훅 수신 기록 조회 결과가 보인다" loading="lazy" decoding="async">
+          <figcaption><span><b>샘플 화면</b></span><span>화면 없는 백엔드라 테스트 출력을 가짜 데이터로 새로 그림</span></figcaption>
+        </figure>
+        <h3 id="t-ops">이커머스 내부 운영 시스템</h3>
+        <p class="sum">재고와 출고 운영을 위한 회사 백엔드입니다. 실제 연동과 주문·재고 처리는 아직입니다.</p>
+        <dl class="spec">
+          <div><dt>문제</dt><dd>쇼핑몰 웹훅은 같은 주문을 여러 번 보낼 수 있어, 그대로 받으면 같은 주문이 두 번 처리될 수 있습니다.</dd></div>
+          <div><dt>역할</dt><dd>혼자 설계하고 구현</dd></div>
+          <div><dt>기간</dt><dd class="num">2026.09–11</dd></div>
+          <div><dt>기술</dt><dd class="code">NestJS, Fastify, Kysely, PostgreSQL, Testcontainers</dd></div>
+        </dl>
+      </article>
+      <article class="cw" aria-labelledby="t-film">
+        <figure class="shot">
+          <img src="assets/img/sample-aerial-video.webp" width="1200" height="750" alt="항공영상 교육용 앱 샘플 화면. 왼쪽에 장면 설명, 참고 사진 다섯 장, 출력 설정, 손으로 그린 비행 계획선이 있고, 오른쪽에 생성된 저녁 항공 장면 미리보기와 생성 진행 막대가 보인다" loading="lazy" decoding="async">
+          <figcaption><span><b>샘플 화면</b></span><span>가짜 장소와 그림으로 새로 그린 화면</span></figcaption>
+        </figure>
+        <h3 id="t-film">항공영상 교육용 로컬 앱</h3>
+        <p class="sum">AI 항공영상과 비행 리뷰 교육에 쓰는, 컴퓨터마다 설치해 쓰는 앱입니다.</p>
+        <dl class="spec">
+          <div><dt>문제</dt><dd>수업마다 드론을 띄우지 않고도 장면을 구성하고 결과 영상을 바로 확인할 수 있어야 합니다.</dd></div>
+          <div><dt>역할</dt><dd>혼자 설계하고 구현</dd></div>
+          <div><dt>기간</dt><dd class="num">2026.10–12</dd></div>
+          <div><dt>기술</dt><dd class="code">Python, FastAPI</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
   <div class="more"><span id="more-count">그 밖의 작업까지 모두 작업 목록에 있습니다.</span><a class="btn" href="#gallery">작업 목록 보기</a></div>
 
   <section class="how" aria-labelledby="h-how">
@@ -536,10 +609,10 @@ footer a{color:var(--ink3)}
 <!-- =================== GALLERY (index) =================== -->
 <section class="view" data-view="gallery" id="v-gallery" aria-labelledby="h-gl">
 <div class="wrap">
-  <div class="pagehead"><h1 id="h-gl">작업 목록</h1><p>드론 게임부터 지도 기반 업무 시스템, AI 도구까지. 기간은 따로 표시가 없으면 GitHub 커밋 기록 기준입니다. 화면은 개인 프로젝트의 실제 화면 캡처만 실었습니다.</p></div>
+  <div class="pagehead"><h1 id="h-gl">작업 목록</h1><p>드론 게임부터 지도 기반 업무 시스템, AI 도구까지. 기간은 따로 표시가 없으면 GitHub 커밋 기록 기준입니다. 개인 프로젝트는 실제 화면 캡처를, 회사 작업은 가짜 데이터로 새로 그린 샘플 화면을 실었습니다.</p></div>
   <div class="tabs" role="group" aria-label="분야로 거르기" id="tabs"></div>
   <div class="ix all" id="all" aria-live="polite"></div>
-  <p class="foot-note">회사 업무, 팀 프로젝트, 의뢰 작업은 이름과 링크 없이 하는 일만 적었습니다. 코드 링크는 공개 저장소에만 있습니다.</p>
+  <p class="foot-note">회사 업무는 하는 일과, 가짜 이름·숫자·날짜로 새로 그린 샘플 화면만 실었습니다. 실제 화면, 고객과 직원 정보, 내부 주소는 싣지 않았습니다. 팀 프로젝트와 의뢰 작업은 이름과 링크 없이 하는 일만 적었습니다. 코드 링크는 공개 저장소에만 있습니다.</p>
 </div>
 </section>
 
@@ -552,7 +625,7 @@ footer a{color:var(--ink3)}
     <div class="axis-in"><span class="ax-l">기간</span><span class="ax-l legend"><span><i style="background:var(--ink2)"></i>경력과 교육</span><span><i style="background:var(--ac)"></i>작업</span></span><div class="axis" id="axis"></div></div>
   </div>
   <div id="tl"></div>
-  <p class="foot-note">회사 업무, 팀 프로젝트, 의뢰 작업은 이름과 링크 없이 하는 일만 적었습니다. 코드 링크는 공개 저장소에만 있습니다.</p>
+  <p class="foot-note">회사 업무는 하는 일과, 가짜 이름·숫자·날짜로 새로 그린 샘플 화면만 실었습니다. 실제 화면, 고객과 직원 정보, 내부 주소는 싣지 않았습니다. 팀 프로젝트와 의뢰 작업은 이름과 링크 없이 하는 일만 적었습니다. 코드 링크는 공개 저장소에만 있습니다.</p>
 </div>
 </section>
 
@@ -599,13 +672,13 @@ footer a{color:var(--ink3)}
 </main>
 
 <footer><div class="wrap">
-  <p>화면 이미지는 개인 프로젝트의 실제 화면 캡처입니다(테스트용 가짜 데이터). OneStop 화면은 가짜 데이터로 로컬에서 실행한 데모입니다. 그 밖의 회사, 의뢰, 팀 작업과 화면을 싣지 않은 작업은 글로만 소개합니다. 작업 기간은 커밋 기록, 경력과 교육은 이력서 기준입니다. 글꼴: Pretendard, JetBrains Mono (SIL Open Font License 1.1).</p>
+  <p>개인 프로젝트 화면은 실제 화면 캡처입니다(테스트용 가짜 데이터). OneStop 화면은 가짜 데이터로 로컬에서 실행한 데모입니다. 그 밖의 회사 작업에 붙은 샘플 화면은 가짜 이름·숫자·날짜로 새로 그린 화면이며 실제 서비스 화면이 아닙니다. 의뢰, 팀 작업과 화면을 싣지 않은 작업은 글로만 소개합니다. 작업 기간은 커밋 기록, 경력과 교육은 이력서 기준입니다. 글꼴: Pretendard, JetBrains Mono, Hahmlet (SIL Open Font License 1.1).</p>
   <p>© 2026 DankangE, <a href="https://github.com/DankangE">GitHub</a>.</p>
 </div></footer>
 
 <script>
 {
-const IMG={dd:'assets/img/dd.jpg',dr:'assets/img/dr.jpg',ds:'assets/img/ds.jpg',fit:'assets/img/fit.jpg',ae:'assets/img/ae.jpg',os:'assets/img/os.jpg'};
+const IMG={dd:'assets/img/dd.jpg',dr:'assets/img/dr.jpg',ds:'assets/img/ds.jpg',fit:'assets/img/fit.jpg',ae:'assets/img/ae.jpg',os:'assets/img/os.jpg',sfl:'assets/img/sample-flight-log.webp',smt:'assets/img/sample-matching.webp',slb:'assets/img/sample-game-lobby.webp',sops:'assets/img/sample-ops-backend.webp',sav:'assets/img/sample-aerial-video.webp'};
 const P=[
 {y:2026,p:'2026.12',t:'드론 키우기',d:'작은 드론을 일자리와 공장으로 키우고, 환생으로 영구 특전을 모으는 방치형 육성 RPG.',s:'TypeScript, Vite',v:'priv',c:'game',img:'dr',op:'50% 38%'},
 {y:2026,p:'2026.12',t:'FIT Manager 2027',d:'레이스 전 전략과 결정 카드 두 장, 피트 콜 한 번으로 승부하는 드론 레이싱 팀 매니저 게임.',s:'TypeScript, Vite',v:'priv',c:'game',img:'fit',op:'0 0'},
@@ -613,18 +686,18 @@ const P=[
 {y:2026,p:'2026.11–12',t:'하늘길 택배',d:'브라우저에서 바로 하는 1인칭 드론 배송 게임.',s:'Three.js, TypeScript, Vite',v:'pub',c:'game',g:['DroneDeliver'],img:'dd'},
 {y:2026,p:'2026.11–12',t:'파일럿 키우기',d:'드론학과 학생으로 시작해 선택과 운으로 커리어를 키우고, 11가지 엔딩 중 하나를 보는 PC 보드게임.',s:'TypeScript, Vite',v:'pub',c:'game',g:['DroneGrowup']},
 {y:2026,p:'2026.11–12',t:'드론 서바이벌',d:'HTML5 Canvas 서바이벌 게임과 리더보드·진행 저장 서버.',s:'JavaScript, Canvas, Node.js, PostgreSQL, Docker',v:'priv',c:'game',img:'ds'},
-{y:2026,p:'2026.11–12',t:'NalidaGame',d:'게임 통합 로비. 계정 하나로 여러 웹게임에 들어가는 로그인·닉네임·로비 서버.',s:'Node.js, PostgreSQL, Docker',v:'priv',c:'game'},
+{y:2026,p:'2026.11–12',t:'NalidaGame',d:'게임 통합 로비. 계정 하나로 여러 웹게임에 들어가는 로그인·닉네임·로비 서버.',s:'Node.js, PostgreSQL, Docker',v:'co',c:'game',img:'slb',smp:1,op:'0 0'},
 {y:2026,p:'2026.11–12',t:'문서 디자인 시안 도구',d:'PDF나 DOCX를 올리면 레퍼런스를 찾아 문서 디자인 시안 3~4개를 비교하고 고치는 로컬 웹앱.',s:'React, Vite, Express, Playwright',v:'priv',c:'tool'},
 {y:2026,p:'2026.11',t:'AETHER, The Infinite Atlas',d:'스크롤로 시간과 공간을 움직이는 입자 우주 인터랙티브 데모.',s:'WebGL 셰이더, JavaScript',v:'local',c:'web',img:'ae',op:'0 50%'},
 {y:2026,p:'2026.11',t:'프로젝트 지표 허브',d:'여러 프로젝트의 진행 상황과 개발 지표를 한 화면에 모아 보는 로컬 대시보드.',s:'Node.js',v:'local',c:'tool'},
 {y:2026,p:'2026.11',t:'업체 소개 웹사이트',d:'의뢰를 받아 만든 소규모 업체 소개 사이트.',s:'React, Vite, Tailwind CSS',v:'client',c:'web'},
-{y:2026,p:'2026.10–12',t:'항공영상 교육용 로컬 앱',d:'AI 항공영상과 비행 리뷰 교육에 쓰는 로컬 설치형 앱.',s:'Python, FastAPI',v:'co',c:'tool'},
+{y:2026,p:'2026.10–12',t:'항공영상 교육용 로컬 앱',d:'AI 항공영상과 비행 리뷰 교육에 쓰는 로컬 설치형 앱.',s:'Python, FastAPI',v:'co',c:'tool',img:'sav',smp:1,op:'0 0'},
 {y:2026,p:'2026.09–12',t:'OneStop (nalidaplan)',d:'드론 운영 팀이 촬영·점검·교육·정비·대여 일정을 한 캘린더에서 잡고, 사람·외부 조종사·기체·차량을 배정하고, 매칭 파일럿 정산까지 보는 사내용 웹앱. 휴대폰에서는 PWA와 안드로이드 앱으로 씁니다. 화면은 가짜 데이터로 실행한 데모입니다.',s:'JavaScript, Node.js, SQLite, PostgreSQL, PWA',v:'co',c:'web',img:'os',op:'0 0'},
-{y:2026,p:'2026.09–11',t:'이커머스 내부 운영 시스템',d:'재고와 출고 운영을 위한 회사 백엔드. 혼자 설계하고 구현했습니다. 웹훅 중복 수신 방지와 DB 작업 큐(선점, 재시도, 회수)를 만들고, 같은 웹훅 10건을 동시에 받아도 1건만 저장되는지 통합 테스트로 검증했습니다. 실제 연동과 주문·재고 처리는 아직입니다.',s:'NestJS, Fastify, Kysely, PostgreSQL, Testcontainers',v:'co',c:'web'},
+{y:2026,p:'2026.09–11',t:'이커머스 내부 운영 시스템',d:'재고와 출고 운영을 위한 회사 백엔드. 혼자 설계하고 구현했습니다. 웹훅 중복 수신 방지와 DB 작업 큐(선점, 재시도, 회수)를 만들고, 같은 웹훅 10건을 동시에 받아도 1건만 저장되는지 통합 테스트로 검증했습니다. 실제 연동과 주문·재고 처리는 아직입니다.',s:'NestJS, Fastify, Kysely, PostgreSQL, Testcontainers',v:'co',c:'web',img:'sops',smp:1,op:'0 0'},
 {y:2026,p:'2026.08–11',t:'DroneData_Pipeline',d:'항공고시보(NOTAM), 기상 실황과 예보, 일출·일몰 정보를 모으는 수집 파이프라인. 혼자 설계하고 구현했습니다. 수집기 4종, 원본과 파싱 결과의 버전 저장, DB 제약과 lease로 실행 중복과 소유권을 관리합니다. 자동 기동, 복구, 관제 화면은 다음 단계입니다.',s:'NestJS, PostgreSQL, Drizzle, Docker, TypeScript',v:'priv',c:'data'},
 {y:2026,p:'2026.07–08',t:'협업 노트 SaaS',d:'여러 사람이 한 문서를 함께 편집하는 노트 서비스.',s:'Next.js, Prisma, Tiptap, Clerk',v:'pub',c:'web',live:'dankang-note.vercel.app',g:['DankangNote']},
-{y:2026,p:'2026.06–12',t:'비행 기록 웹 서비스',d:'운영 중인 회사 서비스. 기획, 프론트엔드 전체, 주요 백엔드, 배포와 운영을 맡았습니다. DJI, ArduPilot, PX4 로그를 올리면 공통 비행 기록으로 정리해 지도와 3D로 재생하고, 폴더별 AI 리뷰·요약과 경력 PDF를 만듭니다. 큰 파일은 S3로 직접 올리고, API는 컨테이너로 배포합니다.',s:'Next.js, React, TanStack Query, Zustand, Express, TypeORM, PostgreSQL, Python, AWS',v:'co',c:'data'},
-{y:2025,p:'2025.05–2026.10',t:'지도 기반 업무 시스템',d:'파일럿과 발주자를 잇는 회사 업무 시스템. 2인 공동 개발로 프론트엔드를 주도하고 관리자용 API를 함께 만들었습니다. 등록과 모집, 매칭과 전자계약, 실적 관리 흐름을 구현하고, 계약 상태가 바뀌면 프로젝트 진행 상태를 같은 트랜잭션에서 다시 계산하게 했습니다.',s:'React, Vite, MUI, OpenLayers, Express, TypeORM, PostgreSQL',v:'co',c:'data'},
+{y:2026,p:'2026.06–12',t:'비행 기록 웹 서비스',d:'운영 중인 회사 서비스. 기획, 프론트엔드 전체, 주요 백엔드, 배포와 운영을 맡았습니다. DJI, ArduPilot, PX4 로그를 올리면 공통 비행 기록으로 정리해 지도와 3D로 재생하고, 폴더별 AI 리뷰·요약과 경력 PDF를 만듭니다. 큰 파일은 S3로 직접 올리고, API는 컨테이너로 배포합니다.',s:'Next.js, React, TanStack Query, Zustand, Express, TypeORM, PostgreSQL, Python, AWS',v:'co',c:'data',img:'sfl',smp:1,op:'60% 30%'},
+{y:2025,p:'2025.05–2026.10',t:'지도 기반 업무 시스템',d:'파일럿과 발주자를 잇는 회사 업무 시스템. 2인 공동 개발로 프론트엔드를 주도하고 관리자용 API를 함께 만들었습니다. 등록과 모집, 매칭과 전자계약, 실적 관리 흐름을 구현하고, 계약 상태가 바뀌면 프로젝트 진행 상태를 같은 트랜잭션에서 다시 계산하게 했습니다.',s:'React, Vite, MUI, OpenLayers, Express, TypeORM, PostgreSQL',v:'co',c:'data',img:'smt',smp:1,op:'50% 40%'},
 {y:2025,p:'2025.02–2026.09',t:'업무용 파일 서버',d:'회사 업무 자료를 관리하는 파일 서버.',s:'Python',v:'co',c:'tool'},
 {y:2025,p:'2025.09–10',t:'이슈 관리 연동 실험',d:'이슈 트래커와 저장소 연동을 시험한 저장소.',s:'Shell',v:'pub',c:'learn',g:['JIRA']},
 {y:2025,p:'2025.04–05',t:'GIS 지점 관리',d:'OpenLayers로 지도 위 지점을 만들고 관리하는 실습.',s:'JavaScript, OpenLayers',v:'pub',c:'data',g:['GISrequest','GIS2']},
@@ -660,7 +733,7 @@ const row=x=>`<div class="ix-row" role="listitem">
   <div class="ix-main"><span class="ix-name">${esc(x.t)}</span><p class="ix-desc">${esc(x.d)}</p>${x.s?`<p class="code">${esc(x.s)}</p>`:''}${links(x)}</div>
   <span class="cat">${C[x.c]}</span>
   <span class="badgec">${badge(x.v)}</span>
-  <span class="thc">${x.img?`<span class="th"><img src="${IMG[x.img]}" alt="${esc(x.t)} 실제 화면" loading="lazy" decoding="async" style="object-position:${x.op||'50% 50%'}"></span>`:''}</span>
+  <span class="thc">${x.img?`<span class="th"><img src="${IMG[x.img]}" alt="${esc(x.t)} ${x.smp?'샘플 화면, 가짜 데이터로 새로 그림':x.v==='co'?'데모 화면, 가짜 데이터':'실제 화면'}" loading="lazy" decoding="async" style="object-position:${x.op||'50% 50%'}">${x.smp?'<em aria-hidden="true">샘플</em>':''}</span>`:''}</span>
 </div>`;
 const drawG=()=>{
   $('#tabs').innerHTML=[['all','전체'],...Object.entries(C)].map(([k,l])=>`<button type="button" class="tab" data-f="${k}" aria-pressed="${F===k}">${l}<span class="num">${k==='all'?G.length:G.filter(x=>x.c===k).length}</span></button>`).join('');
@@ -697,9 +770,9 @@ $('#tl').innerHTML=[2026,2025,2024,2023,2018].map(y=>{
 const RM=['비행 기록 웹 서비스','지도 기반 업무 시스템','DroneData_Pipeline','이커머스 내부 운영 시스템','협업 노트 SaaS','하늘길 택배'];
 $('#rs-pj').innerHTML=RM.map(t=>P.find(x=>x.t===t)).map(x=>`<div><h4>${esc(x.t)}</h4><p class="m num">${x.p}, ${B[x.v][0]}</p><p>${esc(x.d)}</p><p class="code">${esc(x.s)}</p>${links(x)}</div>`).join('');
 $('#rs-rest').innerHTML=[
-['게임','파일럿 키우기, 드론 키우기, FIT Manager 2027, 드론 서바이벌, NalidaGame(게임 통합 로비) (2026.11–12)'],
+['게임','파일럿 키우기, 드론 키우기, FIT Manager 2027, 드론 서바이벌 (2026.11–12)'],
 ['도구와 AI','문서 디자인 시안 도구, 프로젝트 지표 허브, 입자 우주 인터랙티브 데모 (2026.11–12)'],
-['회사 작업','OneStop(nalidaplan, 운영 일정 웹앱), 업무용 AI 에이전트, 항공영상 교육용 로컬 앱, 업무용 파일 서버 (2025.02–2026.12)'],
+['회사 작업','OneStop(nalidaplan, 운영 일정 웹앱), NalidaGame(게임 통합 로비), 업무용 AI 에이전트, 항공영상 교육용 로컬 앱, 업무용 파일 서버 (2025.02–2026.12)'],
 ['의뢰 작업','업체 소개 웹사이트 (2026.11)'],
 ['학습','Next.js 블로그, GIS 지점 관리, 이슈 관리 연동 실험 (2025), Java, React, 웹사이트 클론 코딩, 팀 웹 프로젝트, 첫 포트폴리오 사이트 (2023)']
 ].map(([k,v])=>`<li><strong>${k}</strong><span>${v}</span></li>`).join('');
